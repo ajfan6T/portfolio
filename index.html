@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammed Ajfan portfolio</title>
+<meta name="description" content="Muhammed Ajfan: cybersecurity analyst at ZeroFox, founder of BillForce. Available for freelance security and brand development work.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<a class="skip" href="#ventures">Skip to content</a>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top">Muhammed Ajfan</a>
+  <div class="links"><a href="#ventures">BillForce</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#life">Life</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<main>
+<section class="hero" id="top">
+  <div class="stage">
+    <img class="crowd" src="crowd.webp" width="3000" height="1240" alt="">
+    <h1>Muhammed <span>Ajfan</span></h1>
+    <img class="me" src="ajfan.webp" width="2200" height="1240" alt="Muhammed Ajfan in a dark blue hoodie and amber glasses, standing still while a crowd blurs past">
+    <div class="scan" aria-hidden="true"><i class="beam"></i>
+      <span class="box a"><em>No match</em></span><span class="box b"><em>No match</em></span><span class="box c"><em>No match</em></span>
+      <span class="box him"><em>Match: Muhammed Ajfan</em></span>
+    </div>
+  </div>
+  <div class="wrap intro">
+    <p class="lede">Cybersecurity analyst and founder in Bengaluru. I hunt phishing, scams and impersonation, and I build the software that businesses run on.</p>
+    <p class="cta"><a class="btn" href="#contact">Work with me</a><a class="btn ghost" href="#projects">See projects</a></p>
+  </div>
+  <ul class="wrap roles">
+    <li><b><a href="https://billforce.in/">BillForce</a></b>Founder</li>
+    <li><b>ZeroFox</b>Platform Operations Specialist</li>
+  </ul>
+</section>
+
+<section class="sec" id="ventures"><div class="wrap">
+  <header><h2>The company I started</h2><p>Software for the shop counter and everything behind it.</p></header>
+  <div class="slot" data-obj="ventures"></div>
+  <div class="body two">
+    <article class="card main">
+      <p class="role">Founder</p><h3 class="logo-img"><a href="https://billforce.in/"><img src="billforce.webp" width="900" height="214" alt="BillForce"></a></h3>
+      <p>An ERP and point of sale for shops, restaurants and wholesalers. Billing, purchases, stock, double-entry accounts, GST, payroll and reports live in one place.</p>
+      <ul>
+        <li>Runs as a Windows app, on a server for many businesses, or in the browser</li>
+        <li>UPI QR on receipts, A4 GST invoices and bills shared on WhatsApp</li>
+        <li>Hashed passwords and session tokens, login lockouts, rate limiting and tenant isolation, checked by automated tests</li>
+      </ul>
+      <p class="go"><a href="https://billforce.in/">www.billforce.in</a><a href="https://github.com/ajfan6T/BillForceWeb">Code on GitHub</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="work"><div class="wrap">
+  <header><h2>Finding the fakes before customers do</h2><p>Platform Operations Specialist, ZeroFox India<br>January 2025 to present</p></header>
+  <div class="slot" data-obj="work"></div>
+  <div class="body"><div class="grid4">
+    <article class="card"><h3>Monitor and triage</h3><p>Phishing, scam, impersonation and counterfeit threats across X, Meta, Telegram, WhatsApp, Reddit and the open web.</p></article>
+    <article class="card"><h3>Hunt</h3><p>Structured threat-hunting workflows that uncover abuse aimed at brands and executives, including the phishing sites that copy them.</p></article>
+    <article class="card"><h3>Take down</h3><p>First-level analysis, enforcement and takedown of infringing content, with case records that support audit trails.</p></article>
+    <article class="card"><h3>Watch the dark web</h3><p>Monitoring and alert triage with threat-intelligence tooling, escalating what matters.</p></article>
+    </div>
+    <div class="feed">
+      <p><b>Triage queue</b><span>Simulated alerts</span></p>
+      <ol id="feed" role="img" aria-label="Animated example: alerts such as phishing pages and fake profiles arrive, get triaged, then are taken down or escalated"></ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="projects"><div class="wrap">
+  <header><h2>Security tools I built</h2><p>An encrypted workspace for penetration testers, and two browser tools for faster triage and reporting.</p></header>
+  <div class="slot" data-obj="projects"></div>
+  <div class="body two">
+    <article class="card main">
+      <p class="role">Desktop app</p><h3>OffsecHub</h3>
+      <p>An encrypted, local-first workspace for penetration testers. Scope, recon, checklists, evidence, findings and client-ready reports sit in one vault on your own disk. No server, no account.</p>
+      <ul>
+        <li>Imports Nmap, Nuclei, Burp Suite and Nessus results</li>
+        <li>CVSS 3.1 and 4.0 scoring; exports PDF, Word, SARIF and Jira CSV</li>
+        <li>AES-256-GCM encryption, Argon2id key derivation, tamper detection and a published threat model</li>
+      </ul>
+      <p class="go"><a href="https://ajfan6t.github.io/offsechub/">Website and downloads</a><a href="https://github.com/ajfan6T/offsechub">Code on GitHub</a></p>
+    </article>
+    <article class="card">
+      <p class="role">Browser tool</p><h3>FoxScope</h3>
+      <p>Risk triage that pairs a fixed rule engine with AI-assisted analysis, so results stay consistent and easy to review.</p>
+      <p class="big">50 <span>items reviewed per batch, at most</span></p>
+    </article>
+    <article class="card">
+      <p class="role">Browser extension</p><h3>X Auto</h3>
+      <p>Reports X alerts automatically, in batches, so nobody has to file them one by one.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="sec" id="skills"><div class="wrap">
+  <header><h2>What I work with</h2><p>Hands-on across defence, testing and code.</p></header>
+  <div class="slot" data-obj="skills"></div>
+  <div class="body">
+    <dl class="skills">
+      <div><dt>Security operations</dt><dd>Threat monitoring, SIEM alert triage, log analysis, incident escalation, dark web monitoring</dd></div>
+      <div><dt>Threat intelligence</dt><dd>ZeroFox CTI, HNTR, VirusTotal, URLScan, AbuseIPDB, Shodan, MXToolbox</dd></div>
+      <div><dt>Security tools</dt><dd>Wireshark, Nmap, Nessus, Burp Suite, Metasploit</dd></div>
+      <div><dt>Web and API security</dt><dd>OWASP WSTG, OWASP API Top 10, secure session design, threat modelling, CVSS 3.1 and 4.0</dd></div>
+      <div><dt>Code and automation</dt><dd>Python, JavaScript, TypeScript, SQL, Docker, GitHub Actions</dd></div>
+      <div><dt>Certifications</dt><dd>Google Cybersecurity Certificate; API Penetration Testing, APISEC University; Qualys Certified Web Application Scanning; CCNA Network Fundamentals; Texial Information Security Auditor</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="sec" id="journey"><div class="wrap">
+  <header><h2>How I got here</h2><p>From school in Kozhikode to a security desk in Bengaluru.</p></header>
+  <div class="slot" data-obj="journey"></div>
+  <ol class="body line">
+    <li><time>2015</time><div><h3>SSLC</h3><p>Class 10, Kozhikode</p></div></li>
+    <li><time>2015</time><div><h3>Rajyapuraskar Award</h3><p>Bharat Scouts and Guides</p></div></li>
+    <li><time>2016–18</time><div><h3>Plus Two</h3><p>Class 12, Kozhikode</p></div></li>
+    <li><time>2018–21</time><div><h3>Bachelor of Computer Applications</h3><p>St. Xavier’s, Kozhikode. Calicut University</p></div></li>
+    <li><time>2022–24</time><div><h3>Master of Computer Applications</h3><p>SNGCE, Kochi. Kerala Technical University</p></div></li>
+    <li class="win"><time>2023</time><div><h3>Winner, FUGEN-X Hackathon</h3><p>During my master’s</p></div></li>
+    <li><time>2024</time><div><h3>Cybersecurity Audit Trainee</h3><p>Texial, Bengaluru</p></div></li>
+    <li><time>2025</time><div><h3>Joined ZeroFox India</h3><p>Platform operations and threat hunting</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec" id="life"><div class="wrap">
+  <header><h2>Life outside work</h2><p class="lead">Auto enthusiast.</p><p>When the laptop closes, my attention goes to machines.</p></header>
+  <div class="garage">
+    <figure class="engine"><div class="ride">
+      <div class="lines"><img src="sketch-engine-lines.webp" alt="" width="899" height="989" decoding="async"></div>
+      <div class="photo"><img src="sketch-engine.webp" alt="Ink sketch of a four-cylinder DOHC VTEC engine with cam gears, timing belt and exhaust header" width="899" height="989" decoding="async"></div>
+      <i class="bar"></i></div><figcaption>VTEC engine</figcaption></figure>
+    <figure class="car"><div class="ride">
+      <div class="lines"><img src="sketch-car-lines.webp" alt="" width="1311" height="568" decoding="async"></div>
+      <div class="photo"><img src="sketch-car.webp" alt="Ink sketch of a lowered classic saloon car seen from the front corner" width="1311" height="568" decoding="async"></div>
+      <i class="bar"></i></div></figure>
+    <figure class="bike"><div class="ride">
+      <div class="lines"><img src="sketch-bike-lines.webp" alt="" width="1010" height="909" decoding="async"></div>
+      <div class="photo"><img src="sketch-bike.webp" alt="Ink sketch of a vintage motorcycle seen from the front right" width="1010" height="909" decoding="async"></div>
+      <i class="bar"></i></div></figure>
+  </div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+  <header><h2>Hire me for</h2><p>Freelance projects, remote or in Bengaluru.</p></header>
+  <div class="slot" data-obj="services"></div>
+  <div class="body grid4">
+    <article class="card"><h3>Web and API security testing</h3><p>Testing against OWASP WSTG and the API Top 10, with CVSS-scored findings and clear steps to fix them.</p></article>
+    <article class="card"><h3>Secure design review</h3><p>Threat modelling for logins, sessions, permissions and customer data before you launch.</p></article>
+    <article class="card"><h3>Security automation</h3><p>Triage tools, scripts and AI-assisted workflows that clear repetitive review work.</p></article>
+    <article class="card"><h3>Brand development</h3><p>Everything a business needs to get online:</p><ul><li>Tech stack setup</li><li>Website development</li><li>Logo design</li></ul></article>
+  </div>
+</div></section>
+
+<section class="sec end" id="contact"><div class="wrap">
+  <header><h2>Tell me what you’re building</h2></header>
+  <div class="body">
+    <p class="mail"><a href="mailto:ajfanmuhammed2000@gmail.com">ajfanmuhammed2000<wbr>@gmail.com</a></p>
+    <p class="cta"><button class="btn" id="copy" type="button">Copy email</button><a class="btn ghost" href="https://www.linkedin.com/in/muhammedajfan/">LinkedIn</a><a class="btn ghost" href="https://github.com/ajfan6T">GitHub</a></p>
+  </div>
+  <footer><span>Muhammed Ajfan T P, Bengaluru, India</span><a href="https://billforce.in/">www.billforce.in</a></footer>
+</div></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script src="studio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
