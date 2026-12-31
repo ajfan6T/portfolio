@@ -38,20 +38,9 @@
   for (let i = 0; i < 5; i++) push(false);
   let feedOn = false; new IntersectionObserver(e => { feedOn = e[0].isIntersecting; }).observe(feed); if (!still) setInterval(() => { if (feedOn && !document.hidden) push(true); }, 1900);
 
-  // each sketch is scanned in when it comes into view, then follows the mouse a little
-  const rides = [...document.querySelectorAll('.ride')].map((el, i) => ({ el, imgs: [...el.querySelectorAll('img')], on: false, seen: false, ready: false, k: [6, 10, 14][i] }));
-  if (!still) {
-    document.documentElement.classList.add('js');
-    const of = e => rides.find(r => r.el === e.target), start = r => { if (r.ready && r.seen) r.el.classList.add('go2'); };
-    // hold the scan until both layers can be drawn, but never for more than 1.5 s
-    const wait = new Promise(done => setTimeout(done, 1500));
-    rides.forEach(r => Promise.race([wait, Promise.allSettled(r.imgs.map(i => i.decode()))]).then(() => { r.ready = true; start(r); }));
-    const io = new IntersectionObserver(es => es.forEach(e => { const r = of(e); r.on = e.isIntersecting; r.seen = e.intersectionRatio > .35 || (r.seen && r.on); if (r.on) start(r); else r.el.classList.remove('go2'); }), { threshold: [0, .36] });
-    rides.forEach(r => io.observe(r.el));
-  }
-
   // client screenshots: scanned once, then they lean towards the mouse
   if (!still) {
+    document.documentElement.classList.add('js');
     const shots = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { shots.unobserve(e.target); e.target.classList.add('go2'); } }), { threshold: .3 });
     document.querySelectorAll('.shot').forEach(el => {
       shots.observe(el);
@@ -72,7 +61,6 @@
     x += (mx - x) * .06; y += (my - y) * .06; const t = ms / 1000;
     // the crowd slides, the name follows a little, he stays put
     if (!still && scrollY < innerHeight) { move(crowd, x * 16 + Math.sin(t * .35) * 7, y * 4, 1.035); move(name, x * 6, y * 2); move(me, -x * 4, -y * 1.5); move(scan, -x * 4, -y * 1.5); }
-    rides.forEach(r => { if (r.on) r.imgs.forEach(i => move(i, x * -r.k, y * -r.k * .4)); });
     if (studio) studio.draw(still ? 8 : t, { x: still ? 0 : x, y: still ? 0 : y, still });
   };
   requestAnimationFrame(frame);
