@@ -74,6 +74,18 @@ header p{margin-top:14px;color:var(--soft);max-width:32em}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}.grid4 .card:nth-child(-n+2){border:0;padding-top:0}
 .card ul{padding-left:1.1em}.card li+li{margin-top:6px}.card li::marker{color:var(--orange)}
 header .lead{font-size:24px;font-weight:600;color:var(--hot)}
+/* client websites: a pale veil is scanned off each screenshot, which then leans towards the mouse */
+#clients .wrap{display:block}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,68px) clamp(24px,3vw,44px);margin-top:clamp(28px,4vw,52px)}
+.site{perspective:1100px}.site>p:last-child{color:var(--soft);max-width:34em;margin-top:8px}.site .role{margin-top:20px}.site h3{font-size:clamp(24px,2.3vw,30px);margin-top:2px}
+.site h3 a{text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:6px}
+.shot{display:block;position:relative;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 18px 36px -18px #0b213073,0 0 0 1px #0b213026;transition:transform .25s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.shot img{display:block;width:100%;height:auto}
+.shot i{position:absolute;pointer-events:none}.veil{inset:0;display:none;background:#dceef8b8;-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1)}.shot .bar{left:0;right:0;height:3px;background:var(--orange);opacity:0}
+.js .veil{display:block}.site:nth-child(even) .shot{--d:.25s}
+.js .shot.go2 .veil{animation:unveil 1.5s calc(.1s + var(--d,0s)) cubic-bezier(.5,0,.4,1) both}.js .shot.go2 .bar{animation:rise 1.5s calc(.1s + var(--d,0s)) cubic-bezier(.5,0,.4,1) both}
+@keyframes unveil{from{clip-path:inset(0)}to{clip-path:inset(0 0 100%)}}
+
 /* the garage: ink sketches side by side, each wiped from outline to full drawing by a rising scan bar */
 #life .wrap{display:block}
 .garage{--g:min(1760px,100vw - 40px);width:var(--g);margin:clamp(28px,4vw,56px) calc(50% - var(--g)/2) 0;display:grid;grid-template-columns:21fr 49fr 26fr;gap:0 1.6%;align-items:end}
@@ -119,6 +131,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 28px}footer span{margin-right:auto}fo
   .sec :is(header,.body,.slot){grid-area:auto}.sec .slot{height:300px}.garage{grid-template-columns:minmax(0,1fr);gap:44px}.garage .car{order:-1}.garage .engine{width:min(78%,420px);justify-self:center}.garage figcaption{position:static;margin-top:12px}
 }
 @media(max-width:560px){
+  .sites{grid-template-columns:minmax(0,1fr)}
   .roles{grid-template-columns:minmax(0,1fr);gap:14px}
   .feed li{grid-template-columns:minmax(0,1fr) 100px;grid-template-rows:auto auto;gap:0 10px;align-content:center;font-size:14px}.feed li em{grid-area:1/2/3/3}
   .grid4,.skills>div{grid-template-columns:minmax(0,1fr)}.grid4 .card:nth-child(2){border-top:2px solid var(--ink);padding-top:28px}

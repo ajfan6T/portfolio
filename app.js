@@ -50,6 +50,21 @@
     rides.forEach(r => io.observe(r.el));
   }
 
+  // client screenshots: scanned once, then they lean towards the mouse
+  if (!still) {
+    const shots = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { shots.unobserve(e.target); e.target.classList.add('go2'); } }), { threshold: .3 });
+    document.querySelectorAll('.shot').forEach(el => {
+      shots.observe(el);
+      const site = el.parentElement, lean = (a, b) => { el.style.setProperty('--rx', a + 'deg'); el.style.setProperty('--ry', b + 'deg'); };
+      site.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const r = site.getBoundingClientRect();
+        lean(((e.clientY - r.top) / r.height - .5) * -5, ((e.clientX - r.left) / r.width - .5) * 7);
+      });
+      site.addEventListener('pointerleave', () => lean(0, 0));
+    });
+  }
+
   const move = (el, a, b, s = 1) => { el.style.transform = `translate3d(${a.toFixed(1)}px,${b.toFixed(1)}px,0) scale(${s})`; };
   const frame = ms => {
     requestAnimationFrame(frame);
